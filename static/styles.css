@@ -1,0 +1,134 @@
+/* General Styling & Reset */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align content to the top */
+    min-height: 100vh;
+    padding-top: 50px;
+}
+
+/* Container */
+.container {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+}
+
+h1 {
+    color: #007bff;
+    margin-bottom: 30px;
+    font-size: 2em;
+    font-weight: 600;
+}
+
+/* Form Styling */
+.form-shorten {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.form-shorten input[type="url"] {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.form-shorten input[type="url"]:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* Button Styling (Shorten & Copy) */
+button {
+    padding: 12px 25px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    font-weight: 500;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Result Box */
+.result-box {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #e9f2ff;
+    border: 1px solid #cce5ff;
+    border-radius: 8px;
+}
+
+.result-box h2 {
+    color: #007bff;
+    margin-top: 0;
+    font-size: 1.5em;
+}
+
+.short-link-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px dashed #007bff;
+    margin-top: 10px;
+}
+
+.short-link {
+    flex-grow: 1;
+    text-align: left;
+    color: #333;
+    font-size: 1.1em;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.short-link:hover {
+    color: #0056b3;
+}
+
+.copy-btn {
+    padding: 8px 15px;
+    margin-left: 10px;
+    background-color: #28a745; /* Green for Copy */
+}
+
+.copy-btn:hover {
+    background-color: #1e7e34;
+}
+
+/* Flash Messages */
+.messages {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.flash-error {
+    color: #dc3545; /* Red for errors */
+}

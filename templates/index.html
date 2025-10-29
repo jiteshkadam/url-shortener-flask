@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Shortener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 Simple Link Shortener</h1>
+
+        <form method="post" class="form-shorten">
+            <input type="url" id="url" name="url" placeholder="Paste your long link here..." required>
+            <button type="submit">Shorten</button>
+        </form>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="messages">
+                {% for category, message in messages %}
+                    <li class="flash-{{ category }}">{{ message }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        {% if short_url %}
+        <div class="result-box">
+            <h2>Success!</h2>
+            <p>Your short link:</p>
+            <div class="short-link-container">
+                <a href="{{ short_url }}" target="_blank" class="short-link">{{ short_url }}</a>
+                <button onclick="copyToClipboard('{{ short_url }}')" class="copy-btn">Copy</button>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const button = document.querySelector('.copy-btn');
+                button.textContent = 'Copied!';
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                }, 2000);
+            }).catch(err => {
+                console.error('Could not copy text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
