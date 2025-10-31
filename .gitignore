@@ -1,0 +1,10 @@
+# Python / Environment Exclusions
+venv/
+__pycache__/
+*.pyc
+
+# IDE / PyCharm Exclusions
+.idea/
+
+# Database / Data Exclusions
+database.db

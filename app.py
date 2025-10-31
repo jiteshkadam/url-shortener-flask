@@ -1,5 +1,6 @@
 import sqlite3
 import re
+import os
 from hashids import Hashids
 from flask import Flask, render_template, request, flash, redirect, url_for
 
@@ -10,7 +11,9 @@ hashids = Hashids(min_length=6, salt=app.config['SECRET_KEY'])
 
 
 def get_db_connection():
-    conn = sqlite3.connect('database.db')
+    # Use a temporary path on Vercel, or local path otherwise
+    db_path = '/tmp/database.db' if os.environ.get('VERCEL') else 'database.db'
+    conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     return conn
 
