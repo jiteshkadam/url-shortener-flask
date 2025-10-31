@@ -12,9 +12,23 @@ hashids = Hashids(min_length=6, salt=app.config['SECRET_KEY'])
 
 def get_db_connection():
     # Use a temporary path on Vercel, or local path otherwise
-    db_path = '/tmp/database.db' if os.environ.get('VERCEL') else 'database.db'
+    db_path = 'database.db'
+    if os.environ.get('VERCEL'):
+        db_path = '/tmp/database.db'
+
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
+
+    conn.execute('''
+        CREATE TABLE IF NOT EXISTS urls (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            original_url TEXT NOT NULL,
+            short_id TEXT UNIQUE NOT NULL
+        )
+    ''')
+    conn.commit()
+
     return conn
 
 
