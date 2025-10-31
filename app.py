@@ -7,7 +7,7 @@ from flask import Flask, render_template, request, flash, redirect, url_for
 # --- Configuration & Setup ---
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'a-super-secret-key-replace-this'
-hashids = Hashids(min_length=6, salt=app.config['SECRET_KEY'])
+hashids = Hashids(min_length=4, salt=app.config['SECRET_KEY'])
 
 
 def get_db_connection():
